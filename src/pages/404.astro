@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
 import { pages, link } from '../lib/site';
 const t = pages.notFound;
 ---
-<Base title={t.title} path="404"><div class="wrap"><h1>{t.title}</h1><p>{t.body}</p><a class="button dark" href={link()}>{t.link}</a></div></Base>
-<style>div { padding-block: 10rem var(--band); display: grid; gap: 1.5rem; justify-items: start; } h1 { font-size: clamp(2rem, 6vw, 4rem); }</style>
+<Base title={t.title} path="404"><div class="art"><HeroArt /></div><div class="wrap"><h1>{t.title}</h1><p>{t.body}</p><a class="button dark" href={link()}>{t.link}</a></div></Base>
+<style>.art :global(svg) { width: 100%; height: 60svh; } .wrap { padding-block: 3rem var(--band); display: grid; gap: 1.5rem; justify-items: start; } h1 { font-size: clamp(2rem, 6vw, 4rem); }</style>

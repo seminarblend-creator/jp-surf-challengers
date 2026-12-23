@@ -7,7 +7,7 @@ const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 const portrait = name.startsWith('athlete-');
 const palettes = [
   ['#1D3C50', '#F3EFE6', '#E3832F'],
-  ['#0F2231', '#F3EFE6', '#C93A28'],
+  ['#0F2231', '#F3EFE6', '#A90428'],
   ['#E3832F', '#0F2231', '#F3EFE6'],
 ];
 const [bg, ink, spot] = palettes[portrait ? [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 3 : Math.floor(rnd() * 2)];

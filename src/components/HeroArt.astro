@@ -1,5 +1,5 @@
 ---
-// 写真が届くまでの主役の絵。赤い太陽とネイビーの波。線は計算で描いている。
+// 赤い太陽とネイビーの波の絵。いまは404ページで使用。線は計算で描いている。
 type P = [number, number];
 const cubic = (a: P, b: P, c: P, d: P, t: number): P => {
   const u = 1 - t;
@@ -31,7 +31,7 @@ const swell = (y: number, a: number, len: number, ph: number) =>
 ---
 <svg viewBox="0 60 1440 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="赤い太陽の前で巻き上がるネイビーの波">
   <rect width="1440" height="800" fill="#F3EFE6" />
-  <circle cx="680" cy="466" r="184" fill="#C93A28" />
+  <circle cx="680" cy="466" r="184" fill="#A90428" />
   <path d={`${d(swell(632, 5, 90, 1))}L1440 1000L0 1000Z`} fill="#4F7082" />
   <path d={`${d(swell(668, 8, 120, 3))}L1440 1000L0 1000Z`} fill="#2C5167" />
   <path d={body} fill="#0F2231" />
