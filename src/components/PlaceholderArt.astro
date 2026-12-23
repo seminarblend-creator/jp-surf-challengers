@@ -1,0 +1,45 @@
+---
+// 写真が届くまでの仮の絵。写真名ごとに少しずつ違う海の模様になる。
+interface Props { name: string; label: string }
+const { name, label } = Astro.props;
+let seed = [...name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+const portrait = name.startsWith('athlete-');
+const palettes = [
+  ['#1D3C50', '#F3EFE6', '#E3832F'],
+  ['#0F2231', '#F3EFE6', '#C93A28'],
+  ['#E3832F', '#0F2231', '#F3EFE6'],
+];
+const [bg, ink, spot] = palettes[portrait ? [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 3 : Math.floor(rnd() * 2)];
+const p1 = rnd() * 6, p2 = rnd() * 6, bend = 60 + rnd() * 70;
+// 上空から見た、浜に寄せるうねり
+const rows = Array.from({ length: 22 }, (_, r) => {
+  const y0 = -120 + r * r * 1.1 + r * 34;
+  const pts = Array.from({ length: 51 }, (_, i) => {
+    const x = i * 24;
+    const y = y0 + Math.sin(x / 260 + p1) * bend + Math.sin(x / 97 + p2 + r * 0.35) * (4 + r * 0.9) + x * 0.12;
+    return `${x} ${y.toFixed(1)}`;
+  });
+  return { d: 'M' + pts.join('L'), w: 1.5 + r * 0.42 };
+});
+const tilt = -14 + rnd() * 28;
+---
+{portrait ? (
+  <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label}>
+    <rect width="600" height="800" fill={bg} />
+    <g transform={`rotate(${tilt} 300 400)`}>
+      <path d="M300 60C400 170 425 330 412 500C402 640 365 715 340 740Q300 722 260 740C235 715 198 640 188 500C175 330 200 170 300 60Z" fill={ink} />
+      <path d="M300 74V728" stroke={bg} stroke-width="3" />
+      <path d="M190 520Q300 470 410 520L405 570Q300 520 195 570Z" fill={spot} />
+      <path d="M300 640l11 44h-22zM250 612l16 38-20 4zM350 612l-16 38 20 4z" fill={bg} />
+    </g>
+  </svg>
+) : (
+  <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label}>
+    <rect width="1200" height="900" fill={bg} />
+    {rows.map((r) => <path d={r.d} fill="none" stroke={ink} stroke-width={r.w} stroke-opacity="0.62" />)}
+    <g transform={`translate(${420 + rnd() * 360} ${330 + rnd() * 160}) rotate(${40 + tilt})`}>
+      <path d="M0 -62C17 -36 20 10 11 56Q0 62 -11 56C-20 10 -17 -36 0 -62Z" fill={spot} />
+    </g>
+  </svg>
+)}

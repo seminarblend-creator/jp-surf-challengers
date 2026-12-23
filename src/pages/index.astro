@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import HeroArt from '../components/HeroArt.astro';
+import NewsList from '../components/NewsList.astro';
+import AthleteList from '../components/AthleteList.astro';
+import { pages, link, entries, newsByDate } from '../lib/site';
+const t = pages.home;
+const news = (await newsByDate()).slice(0, 3);
+const athletes = (await entries('athletes')).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+---
+<Base title={t.title} path="">
+  <section class="hero on-navy">
+    <div class="art"><Photo name="home-hero" eager><HeroArt /></Photo></div>
+    <div class="wrap copy">
+      <h1>{t.headline.map((l) => <span>{l}</span>)}</h1>
+      <div class="side">
+        <p>{t.lead}</p>
+        <div class="actions"><a class="button" href={link('camp')}>{t.primary}</a><a class="text-link" href={link('support')}>{t.secondary}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission wrap">
+    <h2>{t.mission.heading}</h2>
+    <div>{t.mission.body.map((b) => <p>{b}</p>)}</div>
+  </section>
+
+  <section class="feature on-navy">
+    <div class="pic"><Photo name="home-camp" sizes="(min-width: 64rem) 60vw, 100vw" /></div>
+    <div class="words"><h2>{t.camp.heading}</h2><p>{t.camp.body}</p><a class="button" href={link('camp')}>{t.camp.link}</a></div>
+  </section>
+
+  <section class="feature flip">
+    <div class="pic"><Photo name="home-technology" sizes="(min-width: 64rem) 60vw, 100vw" /></div>
+    <div class="words"><h2>{t.technology.heading}</h2><p>{t.technology.body}</p><a class="button dark" href={link('technology')}>{t.technology.link}</a></div>
+  </section>
+
+  <section class="athletes">
+    <div class="wrap head"><h2>{t.athletes.heading}</h2><a class="text-link" href={link('athletes')}>{t.athletes.link}</a></div>
+    {athletes.length ? <AthleteList items={athletes} scroll /> : <p class="wrap">{t.athletes.empty}</p>}
+  </section>
+
+  <section class="support on-orange">
+    <div class="wrap"><h2>{t.support.heading}</h2><div><p>{t.support.body}</p><a class="button" href={link('support')}>{t.support.link}</a></div></div>
+  </section>
+
+  <section class="latest wrap">
+    <div class="head"><h2>{t.news.heading}</h2><a class="text-link" href={link('news')}>{t.news.link}</a></div>
+    <NewsList items={news} empty={t.news.empty} />
+  </section>
+</Base>
+<style>
+  .hero { display: flex; flex-direction: column; min-height: 100svh; }
+  .art { flex: 1 1 26rem; min-height: 24rem; }
+  .copy { width: 100%; padding-block: 0.5rem 2.5rem; display: grid; gap: 1.25rem; }
+  h1 { font-size: clamp(2.5rem, 12.2vw, 7.5rem); line-height: 1.18; letter-spacing: -0.01em; }
+  h1 span { display: block; white-space: nowrap; }
+  .side { display: grid; gap: 1.25rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
+  .mission { padding-block: var(--band); display: grid; gap: 2rem; }
+  .mission h2 { font-size: clamp(2.1rem, 6vw, 4.75rem); }
+  .mission div { display: grid; gap: 1.5rem; }
+  .feature { display: grid; }
+  .feature .pic { height: clamp(20rem, 85vw, 44rem); }
+  .words { display: grid; gap: 1.25rem; align-content: center; justify-items: start; padding: 3rem var(--gutter) 4.5rem; }
+  .athletes { padding-block: var(--band); }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 2rem; }
+  .support .wrap { padding-block: var(--band); display: grid; gap: 1.75rem; }
+  .support h2 { font-size: clamp(2.1rem, 6vw, 4.75rem); }
+  .support .wrap div { display: grid; gap: 1.75rem; justify-items: start; }
+  .latest { padding-block: var(--band); }
+  @media (min-width: 64rem) {
+    .art { flex-basis: 34rem; }
+    .copy { grid-template-columns: auto minmax(20rem, 28rem); align-items: end; justify-content: space-between; gap: 3rem; padding-bottom: 3.5rem; }
+    h1 { font-size: clamp(4rem, 7.2vw, 7.5rem); }
+    .mission { grid-template-columns: 1.5fr 1fr; gap: 5rem; align-items: end; }
+    .feature { grid-template-columns: 1.5fr 1fr; }
+    .feature .pic { height: clamp(34rem, 48vw, 48rem); }
+    .words { padding: 4rem; }
+    .flip .pic { order: 2; }
+    .flip { grid-template-columns: 1fr 1.5fr; }
+    .flip .words { padding-left: var(--gutter); }
+    .support .wrap { grid-template-columns: 1.5fr 1fr; align-items: end; gap: 5rem; }
+  }
+</style>

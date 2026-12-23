@@ -1,0 +1,39 @@
+---
+// HOME以外のページ共通の型
+import Base from './Base.astro';
+import Photo from '../components/Photo.astro';
+import { link } from '../lib/site';
+interface Props {
+  path: string; title: string; lead: string; photo: string;
+  sections?: { heading: string; body: string }[];
+  cta?: { text: string; path: string };
+}
+const { path, title, lead, photo, sections = [], cta } = Astro.props;
+---
+<Base title={title} description={lead} path={path}>
+  <div class="top">
+    <div class="wrap text"><h1>{title}</h1><p>{lead}</p></div>
+    <div class="pic"><Photo name={photo} eager /></div>
+  </div>
+  <slot />
+  {sections.length > 0 && (
+    <div class="wrap facts">{sections.map((s) => <section><h2>{s.heading}</h2><p>{s.body}</p></section>)}</div>
+  )}
+  {cta && <div class="on-orange cta"><div class="wrap"><a class="button" href={link(cta.path)}>{cta.text}</a></div></div>}
+</Base>
+<style>
+  .top { padding-top: 7.5rem; }
+  .text { display: grid; gap: 1.25rem; padding-bottom: 2.5rem; }
+  h1 { font-size: clamp(2.75rem, 10vw, 6.5rem); line-height: 1.15; }
+  .text p { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
+  .pic { height: clamp(18rem, 52vw, 38rem); }
+  .facts { padding-block: var(--band); display: grid; gap: 3rem; }
+  .facts section { border-top: 2px solid var(--navy); padding-top: 1.25rem; display: grid; gap: 0.75rem; align-content: start; }
+  .facts h2 { font-size: clamp(1.35rem, 2.4vw, 1.875rem); }
+  .cta { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  @media (max-width: 40rem) { .cta .button { width: 100%; } }
+  @media (min-width: 64rem) {
+    .text { grid-template-columns: 1.4fr 1fr; align-items: end; padding-bottom: 3.5rem; }
+    .facts section { grid-template-columns: 1fr 2fr; }
+  }
+</style>

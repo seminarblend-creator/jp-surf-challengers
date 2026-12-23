@@ -1,0 +1,41 @@
+---
+import '@fontsource/zen-kaku-gothic-new/700.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, link, showSamples } from '../lib/site';
+interface Props { title: string; description?: string; path: string }
+const { title, description = site.description, path } = Astro.props;
+const full = `${title}｜${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// 正式公開（site.json の launched を true）までは、検索結果に出ないようにする。
+const hidden = !site.launched || showSamples;
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {hidden && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${link()}favicon.svg`} />
+    <link rel="sitemap" href={`${link()}sitemap-index.xml`} />
+    <meta name="theme-color" content="#F3EFE6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{site.skip}</a>
+    <Header path={path} />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>

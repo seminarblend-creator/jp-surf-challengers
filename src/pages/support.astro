@@ -1,0 +1,18 @@
+---
+import SubPage from '../layouts/SubPage.astro';
+import { pages, entries } from '../lib/site';
+const t = pages.support;
+const sponsors = (await entries('sponsors')).sort((a, b) => a.data.order - b.data.order);
+---
+<SubPage path="support" title={t.title} lead={t.lead} photo={t.photo} sections={t.sections} cta={t.cta}>
+  <section class="on-navy"><div class="wrap list">
+    <h2>{t.sponsorsHeading}</h2>
+    {sponsors.length === 0 ? <p>{t.sponsorsEmpty}</p> : (
+      <ul>{sponsors.map((s) => <li>{s.data.url ? <a href={s.data.url} rel="sponsored">{s.data.name}</a> : s.data.name}</li>)}</ul>
+    )}
+  </div></section>
+</SubPage>
+<style>
+  .list { padding-block: clamp(3.5rem, 8vw, 7rem); display: grid; gap: 1.5rem; }
+  @media (min-width: 64rem) { .list { grid-template-columns: 1fr 1.5fr; align-items: baseline; } }
+</style>

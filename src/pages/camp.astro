@@ -1,0 +1,30 @@
+---
+import SubPage from '../layouts/SubPage.astro';
+import { pages, entries, site } from '../lib/site';
+const t = pages.camp;
+const camps = (await entries('camps')).sort((a, b) => a.data.order - b.data.order);
+const keys = Object.keys(t.fields) as (keyof typeof t.fields)[];
+---
+<SubPage path="camp" title={t.title} lead={t.lead} photo={t.photo} sections={t.sections} cta={t.cta}>
+  <section class="on-navy"><div class="wrap list">
+    <h2>{t.listHeading}</h2>
+    {camps.length === 0 && <p>{t.empty}</p>}
+    {camps.map((c) => (
+      <article>
+        <h3>{c.data.title}</h3>{c.data.sample && <span class="tag">{site.sample}</span>}
+        <p>{c.body}</p>
+        <dl>{keys.map((k) => <div><dt>{t.fields[k]}</dt><dd class:list={{ open: !c.data[k] }}>{c.data[k] ?? t.undecided}</dd></div>)}</dl>
+        {c.data.applyUrl && <a class="button" href={c.data.applyUrl}>{t.apply}</a>}
+      </article>
+    ))}
+  </div></section>
+</SubPage>
+<style>
+  .list { padding-block: var(--band); display: grid; gap: 2.5rem; }
+  article { display: grid; gap: 1.25rem; justify-items: start; }
+  dl { width: 100%; }
+  dl div { display: grid; grid-template-columns: 6rem 1fr; padding-block: 1rem; border-top: 1px solid rgb(243 239 230 / 0.25); }
+  dt { font-weight: 600; }
+  .open { color: #f0a868; }
+  @media (min-width: 64rem) { .list { grid-template-columns: 1fr 1.5fr; } article { grid-column: 2; } }
+</style>

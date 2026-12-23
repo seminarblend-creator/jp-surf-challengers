@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { link, formatDate, site } from '../lib/site';
+interface Props { items: CollectionEntry<'news'>[]; empty: string }
+const { items, empty } = Astro.props;
+---
+{items.length === 0 ? <p>{empty}</p> : (
+  <ul class="news">
+    {items.map((n) => (
+      <li><a href={link(`news/${n.id}`)}>
+        <span class="meta"><time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time><span>{n.data.category}</span>{n.data.sample && <span class="tag">{site.sample}</span>}</span>
+        <span class="title">{n.data.title}</span>
+      </a></li>
+    ))}
+  </ul>
+)}
+<style>
+  li { border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  a { display: grid; gap: 0.35rem; padding-block: 1.35rem; text-decoration: none; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; font-size: 0.875rem; }
+  .title { font: 700 1.125rem/1.6 var(--jp); }
+  a:hover .title { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; }
+  @media (min-width: 48rem) { a { grid-template-columns: 21rem 1fr; align-items: center; } }
+</style>

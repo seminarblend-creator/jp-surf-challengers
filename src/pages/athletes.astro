@@ -1,0 +1,11 @@
+---
+import SubPage from '../layouts/SubPage.astro';
+import AthleteList from '../components/AthleteList.astro';
+import { pages, entries } from '../lib/site';
+const t = pages.athletes;
+const items = (await entries('athletes')).sort((a, b) => a.data.order - b.data.order);
+---
+<SubPage path="athletes" title={t.title} lead={t.lead} photo={t.photo} cta={t.cta}>
+  <div class="wrap list">{items.length ? <AthleteList items={items} /> : <p>{t.empty}</p>}</div>
+</SubPage>
+<style>.list { padding-block: var(--band); }</style>

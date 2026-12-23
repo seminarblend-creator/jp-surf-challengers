@@ -1,0 +1,21 @@
+{
+  "name": "JP Surf Challengers",
+  "description": "日本のジュニアサーファーが世界に挑戦できる環境をつくるプロジェクト、JP Surf Challengersの公式サイトです。",
+  "launched": false,
+  "menuOpen": "メニュー",
+  "menuClose": "閉じる",
+  "skip": "本文へ移動",
+  "pending": "準備中",
+  "sample": "表示見本",
+  "nav": [
+    { "path": "", "label": "HOME", "ja": "ホーム" },
+    { "path": "camp", "label": "CAMP", "ja": "キャンプ" },
+    { "path": "support", "label": "SUPPORT", "ja": "支援" },
+    { "path": "technology", "label": "TECHNOLOGY", "ja": "テクノロジー" },
+    { "path": "athletes", "label": "ATHLETES", "ja": "選手" },
+    { "path": "news", "label": "NEWS", "ja": "ニュース" },
+    { "path": "contact", "label": "CONTACT", "ja": "お問い合わせ" }
+  ],
+  "social": [],
+  "contact": { "formUrl": "", "email": "" }
+}

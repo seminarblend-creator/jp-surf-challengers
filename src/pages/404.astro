@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { pages, link } from '../lib/site';
+const t = pages.notFound;
+---
+<Base title={t.title} path="404"><div class="wrap"><h1>{t.title}</h1><p>{t.body}</p><a class="button dark" href={link()}>{t.link}</a></div></Base>
+<style>div { padding-block: 10rem var(--band); display: grid; gap: 1.5rem; justify-items: start; } h1 { font-size: clamp(2rem, 6vw, 4rem); }</style>

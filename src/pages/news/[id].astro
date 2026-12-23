@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { pages, newsByDate, formatDate, link, site } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await newsByDate()).map((n) => ({ params: { id: n.id }, props: { n } }));
+}
+const { n } = Astro.props;
+const { Content } = await render(n);
+---
+<Base title={n.data.title} description={n.data.summary} path="news">
+  <article class="wrap">
+    <p class="meta"><time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time><span>{n.data.category}</span>{n.data.sample && <span class="tag">{site.sample}</span>}</p>
+    <h1>{n.data.title}</h1>
+    <div class="body"><Content /></div>
+    <a class="text-link" href={link('news')}>{pages.news.back}</a>
+  </article>
+</Base>
+<style>
+  article { padding-block: 8rem var(--band); display: grid; gap: 1.5rem; max-width: 56rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.9375rem; align-items: center; }
+  h1 { font-size: clamp(1.9rem, 5vw, 3.25rem); }
+  .body { display: grid; gap: 1.5rem; }
+  .body :global(img) { height: auto; }
+</style>

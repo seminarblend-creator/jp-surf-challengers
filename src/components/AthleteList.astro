@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { pages, site } from '../lib/site';
+import Photo from './Photo.astro';
+interface Props { items: CollectionEntry<'athletes'>[]; scroll?: boolean }
+const { items, scroll = false } = Astro.props;
+---
+<ul class:list={['people', { scroll }]} tabindex={scroll ? 0 : undefined} aria-label={scroll ? '選手（横に動かせます）' : undefined}>
+  {items.map((a) => (
+    <li>
+      <div class="pic"><Photo name={a.data.photo ?? `athlete-${a.id}`} alt={a.data.name} sizes="(min-width: 64rem) 25vw, 70vw" /></div>
+      <h3>{a.data.name}</h3>
+      <p>{[a.data.area, a.data.stance].filter(Boolean).join('、')}</p>
+      {!scroll && a.body && <p>{a.body}</p>}
+      {!scroll && a.data.results.length > 0 && (
+        <div class="results"><strong>{pages.athletes.results}</strong>
+          <ul>{a.data.results.map((r) => <li><a href={r.source}>{r.date} {r.event}</a> {r.result}</li>)}</ul></div>
+      )}
+      {a.data.sample && <span class="tag">{site.sample}</span>}
+    </li>
+  ))}
+</ul>
+<style>
+  .people { display: grid; gap: 2.5rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .people.scroll { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding-inline: var(--gutter); padding-bottom: 1rem; }
+  .scroll > li { flex: 0 0 min(70vw, 21rem); scroll-snap-align: start; }
+  .pic { aspect-ratio: 3 / 4; margin-bottom: 1rem; }
+  .people p { font-size: 0.9375rem; }
+  .results { margin-top: 0.75rem; font-size: 0.9375rem; }
+  .tag { margin-top: 0.5rem; }
+  @media (min-width: 64rem) { .scroll > li { flex: 1 0 18rem; } }
+</style>

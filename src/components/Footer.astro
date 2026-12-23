@@ -1,0 +1,24 @@
+---
+import { site, link } from '../lib/site';
+import Wordmark from './Wordmark.astro';
+---
+<footer class="on-navy">
+  <div class="wrap inner">
+    <a href={link()} class="brand" aria-label={`${site.name} ホーム`}><Wordmark /></a>
+    <ul>{site.nav.slice(1).map((n) => <li><a href={link(n.path)}>{n.ja}</a></li>)}</ul>
+    <small>© {new Date().getFullYear()} {site.name}</small>
+  </div>
+</footer>
+<style>
+  footer { border-top: 1px solid rgb(243 239 230 / 0.2); }
+  .inner { display: grid; gap: 2rem; padding-block: 3.5rem 2.5rem; }
+  .brand { text-decoration: none; justify-self: start; }
+  ul { display: grid; grid-template-columns: repeat(2, 1fr); }
+  li a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  small { font-size: 0.8125rem; }
+  @media (min-width: 64rem) {
+    .inner { grid-template-columns: 1fr auto; align-items: center; }
+    ul { display: flex; gap: 2rem; }
+  }
+</style>
