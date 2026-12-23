@@ -1,0 +1,56 @@
+---
+import { site, link } from '../lib/site';
+import Wordmark from './Wordmark.astro';
+interface Props { path: string }
+const { path } = Astro.props;
+const current = path.split('/')[0];
+---
+<header class="site-header">
+  <a class="brand" href={link()} aria-label={`${site.name} ホーム`}><Wordmark /></a>
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-open={site.menuOpen} data-close={site.menuClose}>{site.menuOpen}</button>
+  <nav id="site-nav" aria-label="メインメニュー">
+    <ul>
+      {site.nav.map((n) => (
+        <li><a href={link(n.path)} aria-current={n.path === current ? 'page' : undefined}><span class="latin">{n.label}</span><span class="ja">{n.ja}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const button = header.querySelector<HTMLButtonElement>('.toggle')!;
+  const set = (open: boolean) => {
+    header.classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? button.dataset.close! : button.dataset.open!;
+  };
+  button.addEventListener('click', () => set(!header.classList.contains('open')));
+  header.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('open')) { set(false); button.focus(); }
+  });
+  matchMedia('(min-width: 64rem)').addEventListener('change', () => set(false));
+</script>
+<style>
+  .site-header { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 1rem var(--gutter); }
+  .brand { position: relative; z-index: 2; text-decoration: none; }
+  .toggle { position: relative; z-index: 2; min-height: 2.75rem; padding: 0 1rem; border: 0; background: var(--navy); color: var(--beige); font: 600 0.9375rem var(--body); cursor: pointer; }
+  nav { display: none; }
+  .open { position: fixed; bottom: 0; align-items: flex-start; color: var(--beige); }
+  .open .toggle { background: var(--orange); color: var(--navy); }
+  .open nav { display: block; position: fixed; inset: 0; overflow-y: auto; padding: 6.5rem var(--gutter) 2rem; background: var(--navy); }
+  .open li a { display: flex; align-items: baseline; justify-content: space-between; min-height: 3.5rem; border-bottom: 1px solid rgb(243 239 230 / 0.22); text-decoration: none; }
+  .open .latin { font-size: clamp(1.35rem, 6.6vw, 2.25rem); line-height: 1.7; }
+  .open .ja { font-size: 0.875rem; white-space: nowrap; }
+  .open a[aria-current] { color: var(--orange); }
+  :global(.menu-open) { overflow: hidden; }
+  @media (min-width: 64rem) {
+    .toggle { display: none; }
+    nav { display: block; }
+    ul { display: flex; gap: clamp(1rem, 2vw, 2.25rem); }
+    li:first-child, .ja { display: none; }
+    li a { display: flex; align-items: center; min-height: 2.75rem; font-size: 0.9375rem; text-decoration: none; border-bottom: 3px solid transparent; }
+    li a:hover, li a[aria-current] { border-color: var(--orange); }
+  }
+</style>

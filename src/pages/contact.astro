@@ -1,0 +1,13 @@
+---
+import SubPage from '../layouts/SubPage.astro';
+import { pages, site } from '../lib/site';
+const t = pages.contact;
+const { formUrl, email } = site.contact;
+---
+<SubPage path="contact" title={t.title} lead={t.lead} photo={t.photo} sections={t.sections}>
+  <section class="on-orange"><div class="wrap box">
+    {formUrl ? <a class="button" href={formUrl}>{t.formOpen}</a> : <p>{t.formPending}</p>}
+    {email && <p><a href={`mailto:${email}`}>{email}</a></p>}
+  </div></section>
+</SubPage>
+<style>.box { padding-block: clamp(3rem, 7vw, 5.5rem); display: grid; gap: 1.5rem; justify-items: start; } .box p { font-size: 1.125rem; font-weight: 600; }</style>

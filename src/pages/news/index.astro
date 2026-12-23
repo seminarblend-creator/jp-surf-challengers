@@ -1,0 +1,10 @@
+---
+import SubPage from '../../layouts/SubPage.astro';
+import NewsList from '../../components/NewsList.astro';
+import { pages, newsByDate } from '../../lib/site';
+const t = pages.news;
+---
+<SubPage path="news" title={t.title} lead={t.lead} photo={t.photo}>
+  <div class="wrap list"><NewsList items={await newsByDate()} empty={t.empty} /></div>
+</SubPage>
+<style>.list { padding-block: var(--band); }</style>
