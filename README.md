@@ -13,6 +13,8 @@
 | 各ページの文章 | `src/data/ja/pages.json` |
 | メニュー、連絡先 | `src/data/ja/site.json` |
 | 写真 | `src/assets/photos/` |
+| HOMEの動画 | `public/video/` |
+| ロゴ | `public/logo.svg` |
 | 色、文字、余白 | `src/styles/global.css` |
 
 `_template.md` は新しい情報を追加するときのひな形です。

@@ -5,8 +5,8 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site, link, showSamples } from '../lib/site';
-interface Props { title: string; description?: string; path: string }
-const { title, description = site.description, path } = Astro.props;
+interface Props { title: string; description?: string; path: string; overlay?: boolean }
+const { title, description = site.description, path, overlay = false } = Astro.props;
 const full = `${title}｜${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // 正式公開（site.json の launched を true）までは、検索結果に出ないようにする。
@@ -34,7 +34,7 @@ const hidden = !site.launched || showSamples;
   </head>
   <body>
     <a class="skip" href="#main">{site.skip}</a>
-    <Header path={path} />
+    <Header path={path} overlay={overlay} />
     <main id="main"><slot /></main>
     <Footer />
   </body>

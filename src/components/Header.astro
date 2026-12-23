@@ -1,11 +1,11 @@
 ---
 import { site, link } from '../lib/site';
 import Wordmark from './Wordmark.astro';
-interface Props { path: string }
-const { path } = Astro.props;
+interface Props { path: string; overlay?: boolean }
+const { path, overlay = false } = Astro.props;
 const current = path.split('/')[0];
 ---
-<header class="site-header">
+<header class:list={['site-header', { overlay }]}>
   <a class="brand" href={link()} aria-label={`${site.name} ホーム`}><Wordmark /></a>
   <button class="toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-open={site.menuOpen} data-close={site.menuClose}>{site.menuOpen}</button>
   <nav id="site-nav" aria-label="メインメニュー">
@@ -34,6 +34,7 @@ const current = path.split('/')[0];
 </script>
 <style>
   .site-header { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 1rem var(--gutter); }
+  .overlay { color: var(--beige); }
   .brand { position: relative; z-index: 2; text-decoration: none; }
   .toggle { position: relative; z-index: 2; min-height: 2.75rem; padding: 0 1rem; border: 0; background: var(--navy); color: var(--beige); font: 600 0.9375rem var(--body); cursor: pointer; }
   nav { display: none; }

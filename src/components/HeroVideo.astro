@@ -1,0 +1,55 @@
+---
+// HOMEの背景動画。public/video の hero-wide（横長）と hero-tall（スマホ用の縦長）を差し替えると変わる。
+// 動きを減らす設定や通信量の節約設定の人には、動画を読み込まず静止画だけを見せる。
+import { link, pages } from '../lib/site';
+const t = pages.home.video;
+const dir = `${link()}video/`;
+---
+<div class="hero-video" data-wide={`${dir}hero-wide.mp4`} data-tall={`${dir}hero-tall.mp4`}>
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset={`${dir}hero-tall.webp`} />
+    <img src={`${dir}hero-wide.webp`} alt={t.alt} width="1280" height="720" fetchpriority="high" />
+  </picture>
+  <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+</div>
+<button class="hero-toggle" type="button" hidden data-play={t.play} data-pause={t.pause} aria-label={t.pause} title={t.pause}><span></span></button>
+<script>
+  const box = document.querySelector<HTMLElement>('.hero-video');
+  const button = document.querySelector<HTMLButtonElement>('.hero-toggle');
+  if (box && button) {
+    const video = box.querySelector('video')!;
+    const tall = matchMedia('(max-aspect-ratio: 4/5)');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    let wanted = !still;
+    const label = () => {
+      const text = video.paused ? button.dataset.play! : button.dataset.pause!;
+      button.title = text;
+      button.setAttribute('aria-label', text);
+      button.classList.toggle('paused', video.paused);
+    };
+    const load = () => { video.src = (tall.matches ? box.dataset.tall : box.dataset.wide)!; };
+    const play = () => { if (!video.src) load(); video.play().catch(label); };
+    video.muted = true;
+    video.addEventListener('playing', () => box.classList.add('ready'));
+    video.addEventListener('play', label);
+    video.addEventListener('pause', label);
+    button.addEventListener('click', () => { wanted = video.paused; if (wanted) play(); else video.pause(); });
+    tall.addEventListener('change', () => { if (video.src) { load(); if (wanted) play(); } });
+    // 画面の外にあるときは止めて、電池と通信量を節約する
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && wanted) play(); else video.pause(); }).observe(box);
+    label();
+    button.hidden = false;
+  }
+</script>
+<style>
+  .hero-video, .hero-video picture, .hero-video img, video { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-video img, video { object-fit: cover; }
+  video { opacity: 0; transition: opacity 0.6s; }
+  .ready video { opacity: 1; }
+  .hero-video::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(15 34 49 / 0.55), rgb(15 34 49 / 0) 24%, rgb(15 34 49 / 0) 42%, rgb(15 34 49 / 0.72) 72%, rgb(15 34 49 / 0.94)); }
+  .hero-toggle { position: absolute; right: var(--gutter); top: 5.25rem; z-index: 2; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--beige); cursor: pointer; }
+  .hero-toggle[hidden] { display: none; }
+  .hero-toggle span { display: block; width: 0.75rem; height: 0.9rem; margin: auto; border-inline: 0.25rem solid currentColor; }
+  .hero-toggle.paused span { width: 0; border-block: 0.5rem solid transparent; border-inline: 0.85rem solid currentColor; border-right: 0; height: 0; }
+  .hero-toggle:hover { background: var(--navy); }
+</style>

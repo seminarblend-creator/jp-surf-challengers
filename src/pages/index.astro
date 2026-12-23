@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import HeroArt from '../components/HeroArt.astro';
+import HeroVideo from '../components/HeroVideo.astro';
 import NewsList from '../components/NewsList.astro';
 import AthleteList from '../components/AthleteList.astro';
 import { pages, link, entries, newsByDate } from '../lib/site';
@@ -9,9 +9,9 @@ const t = pages.home;
 const news = (await newsByDate()).slice(0, 3);
 const athletes = (await entries('athletes')).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
 ---
-<Base title={t.title} path="">
+<Base title={t.title} path="" overlay>
   <section class="hero on-navy">
-    <div class="art"><Photo name="home-hero" eager><HeroArt /></Photo></div>
+    <HeroVideo />
     <div class="wrap copy">
       <h1>{t.headline.map((l) => <span>{l}</span>)}</h1>
       <div class="side">
@@ -51,9 +51,8 @@ const athletes = (await entries('athletes')).sort((a, b) => a.data.order - b.dat
   </section>
 </Base>
 <style>
-  .hero { display: flex; flex-direction: column; min-height: 100svh; }
-  .art { flex: 1 1 26rem; min-height: 24rem; }
-  .copy { width: 100%; padding-block: 0.5rem 2.5rem; display: grid; gap: 1.25rem; }
+  .hero { position: relative; display: flex; align-items: flex-end; min-height: 100svh; overflow: hidden; }
+  .copy { position: relative; width: 100%; padding-block: 24rem 2.5rem; display: grid; gap: 1.25rem; }
   h1 { font-size: clamp(2.5rem, 12.2vw, 7.5rem); line-height: 1.18; letter-spacing: -0.01em; }
   h1 span { display: block; white-space: nowrap; }
   .side { display: grid; gap: 1.25rem; }
@@ -71,7 +70,6 @@ const athletes = (await entries('athletes')).sort((a, b) => a.data.order - b.dat
   .support .wrap div { display: grid; gap: 1.75rem; justify-items: start; }
   .latest { padding-block: var(--band); }
   @media (min-width: 64rem) {
-    .art { flex-basis: 34rem; }
     .copy { grid-template-columns: auto minmax(20rem, 28rem); align-items: end; justify-content: space-between; gap: 3rem; padding-bottom: 3.5rem; }
     h1 { font-size: clamp(4rem, 7.2vw, 7.5rem); }
     .mission { grid-template-columns: 1.5fr 1fr; gap: 5rem; align-items: end; }
